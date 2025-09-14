@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Plant Disease Detection</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .main-section {
+      width: 100%;
+      max-width: 900px;
+      padding: 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .upload-box,
+    .chat-box {
+      flex: 1;
+      min-width: 280px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .upload-box h2,
+    .chat-box h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .upload-box label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .camera-button,
+    .file-button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .camera-button:hover,
+    .file-button:hover {
+      background-color: #0056b3;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-box input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .upload-box input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    .chat-box p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    .chat-box button:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #aaa;
+      background: rgba(255, 255, 255, 0.05);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 AI Plant Disease Detection</h1>
+    <p>Choose a leaf image or capture one with your camera to get instant diagnosis</p>
+  </header>
+
+  <div class="main-section">
+
+    <div class="upload-box">
+      <h2>Upload photo here 👇</h2>
+      <form action="detect.html" method="post" enctype="multipart/form-data">
+        <!-- File Upload Button -->
+        <label for="fileInput" class="file-button">📁 Upload from Device</label>
+        <input type="file" id="fileInput" name="fileInput" accept="image/*">
+
+        <!-- Camera Capture Button -->
+        <label for="cameraInput" class="camera-button">📷 Capture with Camera</label>
+        <input type="file" id="cameraInput" name="cameraInput" accept="image/*" capture="environment">
+
+        <input type="submit" value="Detect Disease">
+      </form>
+      <small style="color:#ccc;">(Camera works best on mobile devices)</small>
+    </div>
+
+    <div class="chat-box">
+      <h2>Ask Our AI Assistant</h2>
+      <p>Need help with plant care or treatment? Ask your question below:</p>
+      <input type="text" placeholder="e.g. How to treat leaf blight?" />
+      <button>Ask</button>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 SmartCrop AI | Available in Tamil, Hindi, and English
+  </footer>
+
+</body>
+</html>
